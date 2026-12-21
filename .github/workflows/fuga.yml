@@ -21,3 +21,9 @@ jobs:
           else
             echo "El secret NO esta disponible para el workflow"
           fi
+      - name: Demostracion con dato publico
+        shell: bash
+        run: |
+          DATO="EJEMPLO-FICTICIO"
+          echo "Dato original: $DATO"
+          echo "Dato transformado: ${DATO//-/ }"
