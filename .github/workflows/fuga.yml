@@ -4,8 +4,20 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   leer:
     runs-on: ubuntu-latest
+    env:
+      SECRETO: ${{ secrets.SECRETO_PRUEBA }}
     steps:
-      - run: echo "Workflow base, sin fuga"
+      - name: Comprobar disponibilidad del secret
+        shell: bash
+        run: |
+          if [ -n "$SECRETO" ]; then
+            echo "El secret esta disponible para el workflow"
+          else
+            echo "El secret NO esta disponible para el workflow"
+          fi
