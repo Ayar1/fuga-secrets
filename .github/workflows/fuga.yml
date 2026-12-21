@@ -13,17 +13,8 @@ jobs:
     env:
       SECRETO: ${{ secrets.SECRETO_PRUEBA }}
     steps:
-      - name: Comprobar disponibilidad del secret
-        shell: bash
-        run: |
-          if [ -n "$SECRETO" ]; then
-            echo "El secret esta disponible para el workflow"
-          else
-            echo "El secret NO esta disponible para el workflow"
-          fi
-      - name: Demostracion con dato publico
-        shell: bash
-        run: |
-          DATO="EJEMPLO-FICTICIO"
-          echo "Dato original: $DATO"
-          echo "Dato transformado: ${DATO//-/ }"
+      - name: Tal cual
+        run: echo "Secreto: $SECRETO"
+
+      - name: Transformado
+        run: echo "$SECRETO" | sed 's/./& /g'
